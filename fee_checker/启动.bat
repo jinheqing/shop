@@ -1,16 +1,15 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
-title ç¾¤æ”¶æ¬¾æ ¸å¯¹å°å·¥å…·
+title ÈºÊÕ¿îºË¶ÔĞ¡¹¤¾ß
 
-rem ============ éœ€è¦ç”¨åˆ°çš„å¸¸é‡ ============
+rem ============ ĞèÒªÓÃµ½µÄ³£Á¿ ============
 set "PYVER=3.12.10"
 set "PYNAME=python-%PYVER%-amd64.exe"
 set "PYINST=%TEMP%\%PYNAME%"
 set "MIRROR1=https://mirrors.huaweicloud.com/python/%PYVER%/%PYNAME%"
 set "MIRROR2=https://registry.npmmirror.com/-/binary/python/%PYVER%/%PYNAME%"
 
-rem ============ 1. å¯»æ‰¾æœ¬æœºå·²æœ‰çš„ Python ============
+rem ============ 1. Ñ°ÕÒ±¾»úÒÑÓĞµÄ Python ============
 set "PYEXE="
 for %%P in (
     "%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
@@ -32,24 +31,24 @@ if not defined PYEXE (
     if not errorlevel 1 set "PYEXE=python"
 )
 
-rem å‰”é™¤å¾®è½¯å•†åº—çš„"å‡ python"ï¼ˆç‚¹äº†ä¼šè·³åº”ç”¨å•†åº—çš„é‚£ä¸ªï¼‰
+rem ÌŞ³ıÎ¢ÈíÉÌµêµÄ"¼Ù python"£¨µãÁË»áÌøÓ¦ÓÃÉÌµêµÄÄÇ¸ö£©
 if defined PYEXE (
     "%PYEXE%" -c "import sys" >nul 2>nul
     if errorlevel 1 set "PYEXE="
 )
 
-rem ============ 2. æ²¡æœ‰ Pythonï¼šè‡ªåŠ¨ä¸‹è½½å®˜æ–¹å®‰è£…åŒ…å¹¶é™é»˜å®‰è£… ============
+rem ============ 2. Ã»ÓĞ Python£º×Ô¶¯ÏÂÔØ¹Ù·½°²×°°ü²¢¾²Ä¬°²×° ============
 if not defined PYEXE (
     echo.
-    echo æœ¬æœºæ²¡æœ‰ Pythonï¼Œæ­£åœ¨è‡ªåŠ¨å®‰è£…ï¼ˆå…¨ç¨‹æ— éœ€æ“ä½œï¼Œä»…æ­¤ä¸€æ¬¡ï¼Œçº¦ 1~3 åˆ†é’Ÿï¼‰...
-    echo ä¸‹è½½ Python %PYVER% å®‰è£…åŒ…ï¼ˆçº¦ 25MBï¼‰...
+    echo ±¾»úÃ»ÓĞ Python£¬ÕıÔÚ×Ô¶¯°²×°£¨È«³ÌÎŞĞè²Ù×÷£¬½ö´ËÒ»´Î£¬Ô¼ 1~3 ·ÖÖÓ£©...
+    echo ÏÂÔØ Python %PYVER% °²×°°ü£¨Ô¼ 25MB£©...
     where curl >nul 2>nul && (
         curl -L --retry 2 -o "%PYINST%" "%MIRROR1%"
     ) || (
         powershell -NoProfile -Command "Invoke-WebRequest -Uri '%MIRROR1%' -OutFile '%PYINST%' -UseBasicParsing"
     )
     if not exist "%PYINST%" (
-        echo ä¸»æºå¤±è´¥ï¼Œæ¢å¤‡ç”¨æºé‡è¯•...
+        echo Ö÷Ô´Ê§°Ü£¬»»±¸ÓÃÔ´ÖØÊÔ...
         where curl >nul 2>nul && (
             curl -L --retry 2 -o "%PYINST%" "%MIRROR2%"
         ) || (
@@ -58,16 +57,16 @@ if not defined PYEXE (
     )
     if not exist "%PYINST%" (
         echo.
-        echo [é”™è¯¯] è‡ªåŠ¨ä¸‹è½½å¤±è´¥ï¼Œè¯·æ£€æŸ¥ç½‘ç»œã€‚ä¹Ÿå¯æ‰‹åŠ¨å®‰è£… Pythonï¼š
+        echo [´íÎó] ×Ô¶¯ÏÂÔØÊ§°Ü£¬Çë¼ì²éÍøÂç¡£Ò²¿ÉÊÖ¶¯°²×° Python£º
         echo        https://www.python.org/downloads/
-        echo        ï¼ˆå®‰è£…æ—¶å‹¾é€‰ Add Python to PATHï¼Œè£…å®Œé‡æ–°åŒå‡»æœ¬ç¨‹åºï¼‰
+        echo        £¨°²×°Ê±¹´Ñ¡ Add Python to PATH£¬×°ÍêÖØĞÂË«»÷±¾³ÌĞò£©
         pause
         exit /b 1
     )
-    echo æ­£åœ¨é™é»˜å®‰è£… Pythonï¼ˆè¯·ç¨ç­‰ï¼‰...
+    echo ÕıÔÚ¾²Ä¬°²×° Python£¨ÇëÉÔµÈ£©...
     "%PYINST%" /quiet InstallAllUsers=0 PrependPath=1 Include_test=0
     if errorlevel 1 (
-        echo [é”™è¯¯] å®‰è£…å¤±è´¥ï¼ˆä¸ªåˆ«å•ä½ç”µè„‘ä¼šé™åˆ¶å®‰è£…ï¼‰ï¼Œè¯·æ‰‹åŠ¨å®‰è£… Python åé‡è¯•ã€‚
+        echo [´íÎó] °²×°Ê§°Ü£¨¸ö±ğµ¥Î»µçÄÔ»áÏŞÖÆ°²×°£©£¬ÇëÊÖ¶¯°²×° Python ºóÖØÊÔ¡£
         pause
         exit /b 1
     )
@@ -75,24 +74,24 @@ if not defined PYEXE (
     if not exist "%PYEXE%" set "PYEXE=py"
 )
 
-echo ä½¿ç”¨ Python: %PYEXE%
+echo Ê¹ÓÃ Python: %PYEXE%
 
-rem ============ 3. åˆ›å»ºç‹¬ç«‹ç¯å¢ƒå¹¶å®‰è£…ä¾èµ–ï¼ˆä»…é¦–æ¬¡éœ€è¦ï¼‰ ============
+rem ============ 3. ´´½¨¶ÀÁ¢»·¾³²¢°²×°ÒÀÀµ£¨½öÊ×´ÎĞèÒª£© ============
 if not exist .venv "%PYEXE%" -m venv .venv
 call .venv\Scripts\activate.bat
 
 python -c "import rapidocr_onnxruntime, PIL, openpyxl, rapidfuzz" >nul 2>nul
 if errorlevel 1 (
     echo.
-    echo é¦–æ¬¡è¿è¡Œï¼Œæ­£åœ¨å®‰è£…è¯†åˆ«å¼•æ“ä¾èµ–ï¼ˆçº¦ 150MBï¼Œè§†ç½‘é€Ÿ 5~10 åˆ†é’Ÿï¼Œä»…æ­¤ä¸€æ¬¡ï¼‰...
+    echo Ê×´ÎÔËĞĞ£¬ÕıÔÚ°²×°Ê¶±ğÒıÇæÒÀÀµ£¨Ô¼ 150MB£¬ÊÓÍøËÙ 5~10 ·ÖÖÓ£¬½ö´ËÒ»´Î£©...
     python -m pip install -r requirements.txt -q -i https://pypi.tuna.tsinghua.edu.cn/simple
     if errorlevel 1 (
-        echo [é”™è¯¯] ä¾èµ–å®‰è£…å¤±è´¥ï¼Œè¯·æ£€æŸ¥ç½‘ç»œåé‡æ–°åŒå‡»ã€‚
+        echo [´íÎó] ÒÀÀµ°²×°Ê§°Ü£¬Çë¼ì²éÍøÂçºóÖØĞÂË«»÷¡£
         pause
         exit /b 1
     )
 )
 
-rem ============ 4. å¯åŠ¨ ============
+rem ============ 4. Æô¶¯ ============
 python main.py
 if errorlevel 1 pause
